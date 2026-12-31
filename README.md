@@ -1,4 +1,4 @@
-![A rotating trefoil drawn in ASCII characters](field.svg)
+![A rotating trefoil drawn in ASCII characters](https://raw.githubusercontent.com/rudra0812/rudra0812/1308b27e2918f2de22742bcf418cbd04d495e555/field.svg)
 
 # Rudra Pratap Singh
 
