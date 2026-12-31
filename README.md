@@ -1,4 +1,4 @@
-![Blue and gold field lines](field.svg)
+![A rotating trefoil drawn in ASCII characters](field.svg)
 
 # Rudra Pratap Singh
 
