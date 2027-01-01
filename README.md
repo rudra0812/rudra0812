@@ -11,6 +11,11 @@ My independent research explores how autonomous systems respond when conditions 
 
 ### Selected experiments
 
+**[Waiting for weights ↗](https://rudra0812.github.io/lerobot-parameter-freshness/)** · LeRobot & distributed systems  
+How long does a learner keep a worker busy after a robot disconnects? In a local gRPC benchmark, checking for cancellation during the four-second wait cut median handler exit time from 4,005 ms to 54 ms.
+
+[![LeRobot study evidence checks](https://github.com/rudra0812/lerobot-parameter-freshness/actions/workflows/evidence.yml/badge.svg)](https://github.com/rudra0812/lerobot-parameter-freshness/actions/workflows/evidence.yml) · [Measurements](https://github.com/rudra0812/lerobot-parameter-freshness/tree/main/docs/data) · [Upstream pull request](https://github.com/huggingface/lerobot/pull/5970)
+
 **[Switchyard ↗](https://github.com/rudra0812/switchyard)** · Robotics & autonomous systems  
 One warehouse robot stalls. Which of the other 99 need to wait? Replay the same incident under different traffic rules and compare the delay across the fleet.
 
@@ -19,6 +24,11 @@ A transcript search finds the original claim but misses a later correction. On 1
 
 **[Driving video compression ↗](https://github.com/rudra0812/driving-video-compression)** · Computer vision  
 How much video can a driving system discard before its predictions change? Explore the trade-off between archive size, scene labels and motion estimates across 600 frame pairs.
+
+**[Match sheet extractor ↗](https://github.com/rudra0812/match-sheet-extractor)** · Computer vision  
+From a photograph of a football match sheet to a structured lineup.
+
+[![Match sheet extractor offline checks](https://github.com/rudra0812/match-sheet-extractor/actions/workflows/offline-checks.yml/badge.svg)](https://github.com/rudra0812/match-sheet-extractor/actions/workflows/offline-checks.yml)
 
 ### Open source & research interests
 
