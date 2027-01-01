@@ -11,9 +11,9 @@ My independent research explores how autonomous systems respond when conditions 
 
 ### Challenge result
 
-[![Tutor Intelligence warehouse challenge, 10th at submission](https://img.shields.io/badge/Tutor%20Intelligence-10th%20at%20submission-14685c?style=flat)](https://www.atomsnotelectrons.com/) · 1 Jan 2027
+[![Tutor Intelligence warehouse challenge, 10th at submission](https://img.shields.io/badge/Tutor%20Intelligence-10th%20at%20submission-14685c?style=flat)](https://www.atomsnotelectrons.com/)
 
-Five simulated robots fulfilled **1,000 orders in 29,719 ticks**. Starting directly from their assigned positions saved the last 234 ticks. The fleet made the same 213 refill trips in both runs.
+On 1 Jan 2027, my entry placed **10th at submission** in the [Tutor Intelligence warehouse challenge](https://www.atomsnotelectrons.com/). Five simulated robots fulfilled **1,000 orders in 29,719 ticks**. Starting directly from their assigned positions saved the last 234 ticks. The fleet made the same 213 refill trips in both runs.
 
 ### Selected experiments
 
@@ -35,6 +35,46 @@ How much video can a driving system discard before its predictions change? Explo
 From a photograph of a football match sheet to a structured lineup.
 
 [![Match sheet extractor offline checks](https://github.com/rudra0812/match-sheet-extractor/actions/workflows/offline-checks.yml/badge.svg)](https://github.com/rudra0812/match-sheet-extractor/actions/workflows/offline-checks.yml)
+
+### Open-source field note
+
+**[HTTPX #4012 ↗](https://github.com/encode/httpx/discussions/4012#discussioncomment-20994719)** · Why can a 29-byte file produce a 990-byte request body?
+
+<details>
+<summary>Reproduce the gzip case locally</summary>
+
+A gzip reader exposes the compressed file descriptor but yields decompressed bytes. In this fixture the original data is 1,000 bytes. Skipping 10 leaves 990. Even subtracting the offset from the compressed size mixes two units.
+
+Run with Python 3.12 and HTTPX 0.28.1. The example inspects outgoing requests without sending them.
+
+```python
+import gzip
+import tempfile
+
+import httpx
+
+with tempfile.TemporaryFile() as disk:
+    disk.write(gzip.compress(b"x" * 1000, mtime=0))
+    disk.seek(0)
+    with gzip.GzipFile(fileobj=disk, mode="rb") as stream:
+        for use_iterator in (False, True):
+            stream.seek(10)
+            body = iter(lambda: stream.read(128), b"") if use_iterator else stream
+            req = httpx.Request("POST", "https://example.invalid", content=body)
+            framing = req.headers.get("content-length") or req.headers.get("transfer-encoding")
+            payload = b"".join(req.stream)
+            assert payload == b"x" * 990
+            print(framing, len(payload))
+```
+
+| Request content | Framing observed | Bytes read |
+|---|---|---:|
+| Gzip reader | Content-Length 29 | 990 |
+| Iterator over the same reader | Chunked | 990 |
+
+The exact compressed size can vary by runtime. Both paths must yield the same payload. The iterator avoids declaring a size in advance.
+
+</details>
 
 ### Open source & research interests
 
