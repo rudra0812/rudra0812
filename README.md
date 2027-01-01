@@ -9,6 +9,12 @@ I build software for operations teams. In inventory planning, I work on two ques
 
 My independent research explores how autonomous systems respond when conditions change. I use simulations and small, reproducible experiments to study robot coordination, computer vision and information retrieval.
 
+### Challenge result
+
+[![Tutor Intelligence warehouse challenge, 10th at submission](https://img.shields.io/badge/Tutor%20Intelligence-10th%20at%20submission-14685c?style=flat)](https://www.atomsnotelectrons.com/) · 1 Jan 2027
+
+Five simulated robots fulfilled **1,000 orders in 29,719 ticks**. Starting directly from their assigned positions saved the last 234 ticks. The fleet made the same 213 refill trips in both runs.
+
 ### Selected experiments
 
 **[Waiting for weights ↗](https://rudra0812.github.io/lerobot-parameter-freshness/)** · LeRobot & distributed systems  
