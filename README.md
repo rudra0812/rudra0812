@@ -5,22 +5,36 @@
 **Applied AI Engineer** · Technology Consulting & Independent Research  
 Bengaluru, India · [LinkedIn ↗](https://www.linkedin.com/in/rudra0812singh/)
 
-I build software for operations teams. In inventory planning, I work on two questions people ask when stock runs low. What triggered the alert? Which action makes sense now?
+I build software that helps operations teams decide what to do when inventory runs low. Outside work, I study how robots share space, when they need human help and what happens when several ask at once.
 
-My independent research explores how autonomous systems respond when conditions change. I use simulations and small, reproducible experiments to study robot coordination, computer vision and information retrieval.
+[Try Relay ↗](https://rudra0812.github.io/relay/) · [Lusor release credit ↗](https://github.com/lusor-ai/lusor/releases/tag/v0.7.35) · [LeRobot benchmark ↗](https://rudra0812.github.io/lerobot-parameter-freshness/)
 
-### Challenge result
+### Robotics & autonomy
 
-[![Tutor Intelligence warehouse challenge, 10th at submission](https://img.shields.io/badge/Tutor%20Intelligence-10th%20at%20submission-14685c?style=flat)](https://www.atomsnotelectrons.com/)
+**[Relay](https://rudra0812.github.io/relay/) · Which robot gets help first?**
 
-On 1 Jan 2027, my entry placed **10th at submission** in the [Tutor Intelligence warehouse challenge](https://www.atomsnotelectrons.com/). Five simulated robots fulfilled **1,000 orders in 29,719 ticks**. Starting directly from their assigned positions saved the last 234 ticks. The fleet made the same 213 refill trips in both runs.
+I simulated 36,000 shifts across five dispatch rules and one to eight robots per operator. At five robots per operator, my Guard rule switches to the oldest request once it has waited two minutes. Compared with deadline priority, that cut P99 takeover delay from **647 to 458 seconds**, while usable recoveries fell from **29.99 to 25.12 per hour**.
 
-### Selected experiments
+[Replay a shift](https://rudra0812.github.io/relay/) · [Methods and station plan](https://github.com/rudra0812/relay/blob/main/V2.md) · [Source](https://github.com/rudra0812/relay)
+
+**[Tutor Intelligence](https://www.atomsnotelectrons.com/) · Warehouse scheduling**
+
+My entry ranked **10th at submission** on 1 January 2027. Five simulated robots completed 64,506 picks across 1,000 orders in **29,719 ticks** at 96.37% utilisation. Starting directly from their assigned positions saved the final 234 ticks without adding a refill trip.
+
+### Open source
+
+**[Lusor Python SDK](https://github.com/lusor-ai/lusor/releases/tag/v0.7.35) · Shipped in v0.7.35**
+
+An unexpected HTTP response could look like an empty stream of app installation events. I added a check for `text/event-stream` before parsing and regression tests for invalid responses. Lusor shipped the fix and tests with contributor credit.
+
+[PR #424](https://github.com/lusor-ai/lusor/pull/424) · [Release notes](https://github.com/lusor-ai/lusor/releases/tag/v0.7.35)
 
 **[Waiting for weights ↗](https://rudra0812.github.io/lerobot-parameter-freshness/)** · LeRobot & distributed systems  
 How long does a learner keep a worker busy after a robot disconnects? In a local gRPC benchmark, checking for cancellation during the four-second wait cut median handler exit time from 4,005 ms to 54 ms.
 
 [![LeRobot study evidence checks](https://github.com/rudra0812/lerobot-parameter-freshness/actions/workflows/evidence.yml/badge.svg)](https://github.com/rudra0812/lerobot-parameter-freshness/actions/workflows/evidence.yml) · [Measurements](https://github.com/rudra0812/lerobot-parameter-freshness/tree/main/docs/data) · [Upstream pull request](https://github.com/huggingface/lerobot/pull/5970)
+
+### More experiments
 
 **[Switchyard ↗](https://github.com/rudra0812/switchyard)** · Robotics & autonomous systems  
 One warehouse robot stalls. Which of the other 99 need to wait? Replay the same incident under different traffic rules and compare the delay across the fleet.
