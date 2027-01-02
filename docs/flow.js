@@ -35,20 +35,33 @@ if(typeof document==='undefined'){
   geometry(x,y,(i,d)=>{lines[i].setAttribute('d',d);lines[i+1].setAttribute('d',d)})
  }
  draw()
- let pending=false
+ let pending=false, latest, cx=655, cy=258
+ function move(x,y){cx=Math.max(120,Math.min(1080,x));cy=Math.max(160,Math.min(400,y));draw(cx,cy)}
+ svg.setAttribute("tabindex","0")
+ svg.setAttribute("aria-label","Move the sun with arrow keys. Press Home to recenter.")
+ svg.onkeydown=e=>{
+  const delta={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0],Home:[0,0]}[e.key]
+  if(!delta)return
+  e.preventDefault();latest=null
+  const step=e.shiftKey?50:12
+  if(e.key==="Home")move(655,258);else move(cx+step*delta[0],cy+step*delta[1])
+ }
  function drag(e){
+  latest=e
   if(pending)return
   pending=true
   requestAnimationFrame(()=>{
-   const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse())
-   draw(Math.max(120,Math.min(1080,p.x)),Math.max(160,Math.min(400,p.y)))
    pending=false
+   if(!latest)return
+   const p=new DOMPoint(latest.clientX,latest.clientY).matrixTransform(svg.getScreenCTM().inverse())
+   move(p.x,p.y)
   })
  }
  svg.onpointerdown=e=>{svg.setPointerCapture(e.pointerId);drag(e)}
+ svg.onpointerup=e=>{if(svg.hasPointerCapture(e.pointerId))drag(e)}
  svg.onpointermove=e=>{if(svg.hasPointerCapture(e.pointerId))drag(e)}
  const btn=id=>document.getElementById(id)
- btn('reset').onclick=()=>draw()
+ btn('reset').onclick=()=>{latest=null;move(655,258)}
  let paused=matchMedia('(prefers-reduced-motion: reduce)').matches
  function update(){
   svg.classList.toggle('paused',paused)
