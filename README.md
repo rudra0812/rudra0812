@@ -1,4 +1,6 @@
-![A rotating trefoil drawn in ASCII characters](https://raw.githubusercontent.com/rudra0812/rudra0812/21ea5a502c130427b1fa0d3a1911c5a70ae8ec2b/field.svg)
+[![Common Current, animated streams divide around a movable sun](docs/current.svg)](https://rudra0812.github.io/rudra0812/)
+
+[Open Common Current ↗](https://rudra0812.github.io/rudra0812/) · Drag the sun to redirect 131 paths through shared space.
 
 # Rudra Pratap Singh
 
