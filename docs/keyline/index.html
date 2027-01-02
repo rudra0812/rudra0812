@@ -32,7 +32,7 @@ function send(kind){
  if(!r){statusLine.textContent='Delivery already recorded. No second assignment.';return}
  rows.push(r);const tr=document.getElementById('log').insertRow(0);
  for(const value of [new Date(r[0]).toLocaleTimeString('en-GB',{timeZone:'Asia/Dubai'}),'Buyer '+buyer,last.listing,r[4],r[5]])tr.insertCell().textContent=value;
- statusLine.textContent=(r[5]==='New'?'Assigned to ':'Kept with ')+r[4]+' · '+buyer+' buyers · '+rows.length+' enquiries'
+ statusLine.textContent=(r[5]==='New'?'Assigned to ':'Kept with ')+r[4]+' · '+buyer+(buyer===1?' buyer':' buyers')+' · '+rows.length+(rows.length===1?' enquiry':' enquiries')
 }
 fresh.onclick=()=>send('new');again.onclick=()=>send('repeat');retry.onclick=()=>send('retry');reset.onclick=()=>location.reload();send('new');
 </script></html>
